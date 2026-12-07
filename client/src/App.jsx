@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { AuthProvider } from './context/AuthContext'
 import { ExpenseProvider } from './context/ExpenseContext'
 import { BudgetProvider } from './context/BudgetContext'
@@ -20,6 +21,7 @@ export default function App() {
       <ExpenseProvider>
         <BudgetProvider>
           <Toaster position="top-right" toastOptions={{ className: 'font-sans text-sm' }} />
+          <SpeedInsights />
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
